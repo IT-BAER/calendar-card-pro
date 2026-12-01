@@ -1,13 +1,16 @@
 {
   "name": "calendar-card-pro-dev",
-  "version": "3.1.9",
+  "version": "3.1.10",
   "description": "Custom Home Assistant calendar card",
   "main": "dist/calendar-card-pro.js",
   "scripts": {
     "dev": "rollup -c --watch",
-    "build": "cross-env NODE_ENV=prod rollup -c && cp dist/calendar-card-pro.js calendar-card-pro.js",
-    "lint": "eslint 'src/**/*.ts' --fix --format stylish",
-    "format": "prettier --write 'src/**/*.ts'"
+    "build": "cross-env NODE_ENV=prod rollup -c && node -e \"require('fs').copyFileSync('dist/calendar-card-pro.js','calendar-card-pro.js')\"",
+    "lint": "eslint \"src/**/*.ts\" --fix --format stylish",
+    "format": "prettier --write \"src/**/*.ts\""
+  },
+  "engines": {
+    "node": ">=20"
   },
   "repository": {
     "type": "git",

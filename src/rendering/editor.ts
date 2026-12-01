@@ -151,7 +151,7 @@ export class CalendarCardProEditor extends LitElement {
   setConfig(config: Partial<Types.Config>): void {
     // Set initializing flag to prevent spurious config-changed events during UI setup
     this._isInitializing = true;
-    
+
     // Handle migration from show_empty_days (boolean) to max_empty_days (number) before processing
     let migratedConfig = { ...config };
     if ('show_empty_days' in config && !('max_empty_days' in config)) {
@@ -185,7 +185,7 @@ export class CalendarCardProEditor extends LitElement {
     }
 
     this._config = { ...Config.DEFAULT_CONFIG, ...migratedConfig };
-    
+
     // Allow config-changed events after the first render cycle completes
     // This prevents HA form components from firing value-changed during initialization
     requestAnimationFrame(() => {
@@ -346,7 +346,7 @@ export class CalendarCardProEditor extends LitElement {
       this._config = config;
       return;
     }
-    
+
     // Update internal config for UI rendering (keep full config)
     this._config = config;
     // Only keep non-default values from the editor and preserve unknown top-level extras
